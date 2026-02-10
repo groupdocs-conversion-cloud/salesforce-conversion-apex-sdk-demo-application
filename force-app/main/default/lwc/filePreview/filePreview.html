@@ -1,0 +1,35 @@
+<template>
+    <c-spinner-display 
+            lwc:ref="spinner" 
+            show-spinner
+    ></c-spinner-display>
+
+    <div class="slds-grid slds-grid_vertical-align-center">
+        <div class="slds-col size-1-of-12">
+            <lightning-button-icon
+                    name="previous"
+                    icon-name="utility:left"
+                    size="large"
+                    variant="container"
+                    onclick={onclick}
+                    class="slds-m-left_x-small"
+            ></lightning-button-icon>
+        </div>
+        
+        <c-file-preview-item lwc:if={activeLink}
+                             rel={activeLink.rel}
+        ></c-file-preview-item>
+        
+        <div class="slds-col size-1-of-12">
+            <lightning-button-icon
+                    name="next"
+                    icon-name="utility:right"
+                    size="large"
+                    variant="container"
+                    onclick={onclick}
+                    class="slds-m-left_x-small"
+            ></lightning-button-icon>
+        </div>
+        
+    </div>
+</template>

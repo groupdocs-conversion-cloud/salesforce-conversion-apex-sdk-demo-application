@@ -1,0 +1,9 @@
+<template>
+    <c-spinner-display lwc:ref="spinner"></c-spinner-display>
+    
+    <lightning-file-upload
+            label="Add files"
+            name="fileUploader"
+            onuploadfinished={onuploadfinished}
+    ></lightning-file-upload>
+</template>

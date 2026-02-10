@@ -1,0 +1,39 @@
+<template>
+    <lightning-card
+            title={title}
+            icon-name="standard:file"
+    >
+        <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+
+            <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                <c-file-upload onuploadfinished={onuploadfinished}></c-file-upload>
+
+                <div class="slds-p-horizontal_small slds-m-top_medium">
+                    OR
+                </div>
+
+                <lightning-select
+                        lwc:if={fileOptions}
+                        name="fileSelect"
+                        label="Select file"
+                        value={contentDocumentId}
+                        options={fileOptions}
+                        onchange={onchange}
+                ></lightning-select>
+
+                <lightning-button-icon
+                        lwc:if={contentDocumentId}
+                        icon-name="utility:close"
+                        size="large"
+                        variant="container"
+                        onclick={clearDocumentId}
+                        class="slds-m-top_medium"
+                ></lightning-button-icon>
+            </div>
+
+            <c-file-preview lwc:if={contentDocumentId}
+                            content-document-id={contentDocumentId}
+            ></c-file-preview>
+        </div>
+    </lightning-card>
+</template>

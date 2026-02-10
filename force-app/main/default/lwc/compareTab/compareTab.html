@@ -1,0 +1,36 @@
+<template>
+    <c-file-compare
+            lwc:ref="compare"
+            onrun={onrun}
+    ></c-file-compare>
+
+    <lightning-card lwc:if={showFileSelector}
+                    title="Compare file"
+    >
+
+        <lightning-button
+                slot="actions"
+                lwc:if={showFileSelector}
+                name="compare"
+                onclick={compareFiles}
+                variant="brand"
+                label="Run compare"
+                disabled={isCompareDisabled}
+        ></lightning-button>
+
+        <div class="slds-grid align-items_top screen">
+            
+            <div class="slds-col size-1-of-2 slds-m-right_xxx-small slds-m-left_x-small slds-box_border">
+                <c-file-selector title="Source"
+                                 onchange={addSource}
+                ></c-file-selector>
+            </div>
+            <div class="slds-col size-1-of-2 slds-m-left_xxx-small slds-m-right_x-small slds-box_border">
+                <c-file-selector title="Target"
+                                 onchange={addTarget}
+                ></c-file-selector>
+            </div>
+        </div>
+
+    </lightning-card>
+</template>

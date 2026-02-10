@@ -1,0 +1,45 @@
+.screen {
+    height: 85vh;
+    border-radius: .5rem
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+h3 {
+    font-size: .8rem;
+}
+
+.plate {
+    cursor: pointer;
+    height: 13rem;
+    width: 12rem;
+}
+
+.plate:hover {
+    box-shadow: 0 0 0.5rem 0 rgba(94, 101, 123, 0.04), 0 1px 6px 0 rgba(94, 101, 123, 0.12);
+
+    svg {
+        transform: scale(1.1);
+        transition: .1s;
+    }
+}
+
+.plate:active {
+    transform: scale(.95);
+    transition: .1s;
+}
+
+svg {
+    width: 6rem;
+    height: 6rem
+}
+
+.hFull {
+    height: 100%
+}

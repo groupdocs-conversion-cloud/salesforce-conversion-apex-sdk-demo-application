@@ -1,0 +1,175 @@
+<template>
+    <div class="screen slds-color__background_gray-1 slds-p-around_small">
+        <div class="slds-grid slds-grid_vertical slds-siz hFull">
+            <div class="slds-col">
+
+                <div class="slds-grid">
+                    <div class="slds-col">
+                        <h1>GroupDocs Online Apps</h1>
+                        <h2>Pick one of the online app to see demo application</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-col slds-grid slds-grid_vertical-align-center slds-grid_align-center">
+                <div onclick={onSelectCategory} data-name="compare"
+                     class="plate slds-col slds-grid slds-grid_vertical slds-color__background_gray-2 slds-box_border slds-color__border_gray-4 slds-m-horizontal_small">
+                    <div class="slds-grid slds-grid_vertical slds-p-vertical_large">
+                        <div class="slds-col">
+                            <div class="slds-align_absolute-center">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g stroke-width="0"></g>
+                                    <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                              d="M7.97192 20.6224C7.62667 20.1913 7.69624 19.562 8.12731 19.2167C8.55838 18.8715 9.18771 18.9411 9.53296 19.3721C10.8544 21.022 12.8458 22 15 22C18.866 22 22 18.866 22 15C22 12.8458 21.022 10.8544 19.3721 9.53296C18.9411 9.18771 18.8715 8.55838 19.2167 8.12731C19.562 7.69624 20.1913 7.62667 20.6224 7.97192C22.7413 9.66896 24 12.2321 24 15C24 19.9706 19.9706 24 15 24C12.2321 24 9.66896 22.7413 7.97192 20.6224ZM9 18C4.02944 18 0 13.9706 0 9C0 4.02944 4.02944 0 9 0C13.9706 0 18 4.02944 18 9C18 13.9706 13.9706 18 9 18ZM9 16C12.866 16 16 12.866 16 9C16 5.13401 12.866 2 9 2C5.13401 2 2 5.13401 2 9C2 12.866 5.13401 16 9 16ZM8.10183 13.8027C8.00812 14.347 7.49093 14.7122 6.94665 14.6185C6.40238 14.5248 6.03712 14.0076 6.13083 13.4634C6.77476 9.72328 9.72328 6.77476 13.4634 6.13083C14.0076 6.03712 14.5248 6.40238 14.6185 6.94665C14.7122 7.49093 14.347 8.00812 13.8027 8.10183C10.8971 8.60209 8.60209 10.8971 8.10183 13.8027Z"
+                                              fill={colorOfFill}></path>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-p-around_small">
+                            <h2>Comparation</h2>
+                            <h3>Compare documents to see differences</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick={onSelectCategory} data-name="convert"
+                     class="plate slds-col slds-grid slds-grid_vertical slds-color__background_gray-2 slds-box_border slds-color__border_gray-4 slds-m-horizontal_small">
+                    <div class="slds-grid slds-grid_vertical slds-p-vertical_large">
+                        <div class="slds-col">
+                            <div class="slds-align_absolute-center">
+                                <svg viewBox="0 0 16 16" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g stroke-width="0"></g>
+                                    <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                              d="M7.0634 3.00198C7.0844 3.00067 7.1055 3 7.1268 3H15C15.5523 3 16 3.44772 16 4V7C16 7.5523 15.5523 8 15 8C14.4477 8 14 7.5523 14 7V5H7.1268C7.1055 5 7.0844 4.99933 7.0634 4.99802C7.0424 4.99933 7.0213 5 7 5H3.41421L4.70711 6.2929C5.09763 6.6834 5.09763 7.3166 4.70711 7.7071C4.31658 8.0976 3.68342 8.0976 3.29289 7.7071L0.29289 4.70711C-0.09763 4.31658 -0.09763 3.68342 0.29289 3.29289L3.29289 0.29289C3.68342 -0.09763 4.31658 -0.09763 4.70711 0.29289C5.09763 0.68342 5.09763 1.31658 4.70711 1.70711L3.41421 3H7C7.0213 3 7.0424 3.00067 7.0634 3.00198zM12.5858 13H1C0.44772 13 0 12.505 0 11.9527V9C0 8.4477 0.44772 8 1 8C1.55228 8 2 8.4477 2 9V11H12.5858L11.2929 9.7071C10.9024 9.3166 10.9024 8.6834 11.2929 8.2929C11.6834 7.9024 12.3166 7.9024 12.7071 8.2929L15.7071 11.2929C16.0976 11.6834 16.0976 12.3166 15.7071 12.7071L12.7071 15.7071C12.3166 16.0976 11.6834 16.0976 11.2929 15.7071C10.9024 15.3166 10.9024 14.6834 11.2929 14.2929L12.5858 13z"
+                                              fill={colorOfFill}></path>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-p-around_small">
+                            <h2>Convert</h2>
+                            <h3>Convert documents from one type to another</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick={onSelectCategory} data-name="watermark"
+                     class="plate slds-col slds-grid slds-grid_vertical slds-color__background_gray-2 slds-box_border slds-color__border_gray-4 slds-m-horizontal_small">
+                    <div class="slds-grid slds-grid_vertical slds-p-vertical_large">
+                        <div class="slds-col">
+                            <div class="slds-align_absolute-center">
+                                <svg viewBox="0 -4 24 24" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g stroke-width="0"></g>
+                                    <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                              d="M12.0011 16C7.70176 16 3.82706 13.7042 0.411947 9.2101C-0.13155 8.4948 -0.131534 7.505 0.411975 6.7899C3.82708 2.29581 7.70178 0 12.0011 0C16.3004 0 20.1751 2.29582 23.5902 6.7899C24.1337 7.5052 24.1337 8.495 23.5902 9.2101C20.1751 13.7042 16.3004 16 12.0011 16zM12.0011 14C15.6129 14 18.9335 12.0325 21.9978 8C18.9335 3.96749 15.6129 2 12.0011 2C8.38927 2 5.0687 3.96748 2.00432 8C5.06868 12.0325 8.38926 14 12.0011 14zM12 12C9.79087 12 8.00001 10.2091 8.00001 8C8.00001 5.79086 9.79087 4 12 4C14.2091 4 16 5.79086 16 8C16 10.2091 14.2091 12 12 12zM12 10C13.1046 10 14 9.1046 14 8C14 6.8954 13.1046 6 12 6C10.8954 6 10 6.8954 10 8C10 9.1046 10.8954 10 12 10z"
+                                              fill={colorOfFill}></path>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-p-around_small">
+                            <h2>Watermark</h2>
+                            <h3>Add documents watermark</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="slds-col slds-grid slds-grid_vertical-align-center slds-grid_align-center">
+
+                <div onclick={onSelectCategory} data-name="generic"
+                     class="plate slds-col slds-grid slds-grid_vertical slds-color__background_gray-2 slds-box_border slds-color__border_gray-4 slds-m-horizontal_small">
+                    <div class="slds-grid slds-grid_vertical slds-p-vertical_large">
+                        <div class="slds-col">
+                            <div class="slds-align_absolute-center">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g stroke-width="0"></g>
+                                    <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                              d="M18.6064 17.1922L23.1213 21.7071C23.5118 22.0976 23.5118 22.7308 23.1213 23.1213C22.7308 23.5118 22.0976 23.5118 21.7071 23.1213L17.1922 18.6064C16.0236 19.4816 14.5723 20 13 20C9.13401 20 6 16.866 6 13C6 9.13401 9.13401 6 13 6C16.866 6 20 9.13401 20 13C20 14.5723 19.4816 16.0236 18.6064 17.1922ZM7 2V6C7 6.55228 6.55228 7 6 7H2V21C2 21.5523 2.44772 22 3 22H14C14.5523 22 15 22.4477 15 23C15 23.5523 14.5523 24 14 24H3C1.34315 24 0 22.6569 0 21V6C0 2.68629 2.68629 0 6 0H15C16.6569 0 18 1.34315 18 3V4C18 4.55228 17.5523 5 17 5C16.4477 5 16 4.55228 16 4V3C16 2.44772 15.5523 2 15 2H7ZM2.12602 5H5V2.12602C3.59439 2.4878 2.4878 3.59439 2.12602 5ZM13 18C15.7614 18 18 15.7614 18 13C18 10.2386 15.7614 8 13 8C10.2386 8 8 10.2386 8 13C8 15.7614 10.2386 18 13 18Z"
+                                              fill={colorOfFill}></path>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-p-around_small">
+                            <h2>Category</h2>
+                            <h3>Lorem ipsum dolor sit amet, consectetur.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick={onSelectCategory} data-name="generic"
+                     class="plate slds-col slds-grid slds-grid_vertical slds-color__background_gray-2 slds-box_border slds-color__border_gray-4 slds-m-horizontal_small">
+                    <div class="slds-grid slds-grid_vertical slds-p-vertical_large">
+                        <div class="slds-col">
+                            <div class="slds-align_absolute-center">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g stroke-width="0"></g>
+                                    <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                              d="M18.6064 17.1922L23.1213 21.7071C23.5118 22.0976 23.5118 22.7308 23.1213 23.1213C22.7308 23.5118 22.0976 23.5118 21.7071 23.1213L17.1922 18.6064C16.0236 19.4816 14.5723 20 13 20C9.13401 20 6 16.866 6 13C6 9.13401 9.13401 6 13 6C16.866 6 20 9.13401 20 13C20 14.5723 19.4816 16.0236 18.6064 17.1922ZM7 2V6C7 6.55228 6.55228 7 6 7H2V21C2 21.5523 2.44772 22 3 22H14C14.5523 22 15 22.4477 15 23C15 23.5523 14.5523 24 14 24H3C1.34315 24 0 22.6569 0 21V6C0 2.68629 2.68629 0 6 0H15C16.6569 0 18 1.34315 18 3V4C18 4.55228 17.5523 5 17 5C16.4477 5 16 4.55228 16 4V3C16 2.44772 15.5523 2 15 2H7ZM2.12602 5H5V2.12602C3.59439 2.4878 2.4878 3.59439 2.12602 5ZM13 18C15.7614 18 18 15.7614 18 13C18 10.2386 15.7614 8 13 8C10.2386 8 8 10.2386 8 13C8 15.7614 10.2386 18 13 18Z"
+                                              fill={colorOfFill}></path>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-p-around_small">
+                            <h2>Category</h2>
+                            <h3>Lorem ipsum dolor sit amet, consectetur.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick={onSelectCategory} data-name="generic"
+                     class="plate slds-col slds-grid slds-grid_vertical slds-color__background_gray-2 slds-box_border slds-color__border_gray-4 slds-m-horizontal_small">
+                    <div class="slds-grid slds-grid_vertical slds-p-vertical_large">
+                        <div class="slds-col">
+                            <div class="slds-align_absolute-center">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g stroke-width="0"></g>
+                                    <g stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                              d="M18.6064 17.1922L23.1213 21.7071C23.5118 22.0976 23.5118 22.7308 23.1213 23.1213C22.7308 23.5118 22.0976 23.5118 21.7071 23.1213L17.1922 18.6064C16.0236 19.4816 14.5723 20 13 20C9.13401 20 6 16.866 6 13C6 9.13401 9.13401 6 13 6C16.866 6 20 9.13401 20 13C20 14.5723 19.4816 16.0236 18.6064 17.1922ZM7 2V6C7 6.55228 6.55228 7 6 7H2V21C2 21.5523 2.44772 22 3 22H14C14.5523 22 15 22.4477 15 23C15 23.5523 14.5523 24 14 24H3C1.34315 24 0 22.6569 0 21V6C0 2.68629 2.68629 0 6 0H15C16.6569 0 18 1.34315 18 3V4C18 4.55228 17.5523 5 17 5C16.4477 5 16 4.55228 16 4V3C16 2.44772 15.5523 2 15 2H7ZM2.12602 5H5V2.12602C3.59439 2.4878 2.4878 3.59439 2.12602 5ZM13 18C15.7614 18 18 15.7614 18 13C18 10.2386 15.7614 8 13 8C10.2386 8 8 10.2386 8 13C8 15.7614 10.2386 18 13 18Z"
+                                              fill={colorOfFill}></path>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-p-around_small">
+                            <h2>Category</h2>
+                            <h3>Lorem ipsum dolor sit amet, consectetur.</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="slds-col slds-grid slds-grid_vertical-align-center slds-grid_align-center">
+                <lightning-button variant="base"
+                                  label="See more"
+                                  onclick={navigateToWebPage}
+                                  class="slds-m-left_x-small"
+                ></lightning-button>
+
+            </div>
+        </div>
+    </div>
+</template>

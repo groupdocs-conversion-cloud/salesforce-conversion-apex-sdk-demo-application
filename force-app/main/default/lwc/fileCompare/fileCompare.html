@@ -1,0 +1,47 @@
+<template>
+    <c-spinner-display lwc:ref="spinner"></c-spinner-display>
+
+    <lightning-card lwc:if={compareResult}
+                    icon-name="standard:file"
+                    title="Compare file"
+    >
+
+        <lightning-button
+                label="Back"
+                class="slds-m-horizontal_xx-small"
+                variant="neutral"
+                slot="actions"
+                onclick={onclick}
+                name="back"
+        ></lightning-button>
+
+        <lightning-button
+                label="Save in Documents"
+                class="slds-m-horizontal_xx-small"
+                variant="brand"
+                slot="actions"
+                onclick={onclick}
+                name="save"
+                disabled={savedFileDisabled}
+        ></lightning-button>
+        
+
+        <lightning-button
+                lwc:ref="download"
+                label="Download"
+                class="slds-m-horizontal_xx-small"
+                variant="brand"
+                slot="actions"
+                onclick={onclick}
+                name="download"
+        ></lightning-button>
+
+        <div class="slds-align_absolute-center slds-size_1-of-3">
+            <c-file-preview
+                    lwc:if={rel}
+                    rel={rel}
+            ></c-file-preview>
+        </div>
+
+    </lightning-card>
+</template>

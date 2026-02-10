@@ -1,0 +1,280 @@
+{
+	"info": {
+		"_postman_id": "4aa9ce8b-b678-4345-ace5-0ffd80a4c148",
+		"name": "groupdocs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12441296"
+	},
+	"item": [
+		{
+			"name": "1. Get token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"response is ok\",  ()=>{",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"var jsonData = JSON.parse(responseBody);",
+							"",
+							"postman.setEnvironmentVariable(\"_accessToken\", jsonData.access_token);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "editor.cloud",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "af69d68e947c7d43d1b9bfdd6b8a8a33",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://api.groupdocs.cloud/connect/token",
+					"protocol": "https",
+					"host": [
+						"api",
+						"groupdocs",
+						"cloud"
+					],
+					"path": [
+						"connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. Add file by data form",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{_accessToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "authorization",
+						"value": "Bearer 1"
+					},
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "x-aspose-client",
+						"value": "Containerize.Swagger"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "File",
+							"type": "file",
+							"src": "/Users/volodymyrbohuslavskiy/Downloads/files for GD/sample.pdf"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://api.groupdocs.cloud/v2.0/comparison/storage/file/SalesforceFolder/sample.pdf",
+					"protocol": "https",
+					"host": [
+						"api",
+						"groupdocs",
+						"cloud"
+					],
+					"path": [
+						"v2.0",
+						"comparison",
+						"storage",
+						"file",
+						"SalesforceFolder",
+						"sample.pdf"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. Compare files",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer <jwt token>"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  'SourceFile': {\n    'FilePath': 'source_files/pdf/source.pdf'\n  },\n  'TargetFiles': [\n    {\n      'FilePath': 'target_files/pdf/target.pdf'\n    }\n  ],\n  'OutputPath': 'output/result.pdf'\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.groupdocs.cloud/v2.0/comparison/comparisons",
+					"protocol": "https",
+					"host": [
+						"api",
+						"groupdocs",
+						"cloud"
+					],
+					"path": [
+						"v2.0",
+						"comparison",
+						"comparisons"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getFile",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{_accessToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "authorization",
+						"value": "Bearer 1"
+					},
+					{
+						"key": "x-aspose-client",
+						"value": "Containerize.Swagger"
+					}
+				],
+				"url": {
+					"raw": "https://api.groupdocs.cloud/v2.0/comparison/storage/file/SalesforceFolder/Lorem_ipsum.pdf",
+					"protocol": "https",
+					"host": [
+						"api",
+						"groupdocs",
+						"cloud"
+					],
+					"path": [
+						"v2.0",
+						"comparison",
+						"storage",
+						"file",
+						"SalesforceFolder",
+						"Lorem_ipsum.pdf"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "preview",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{_accessToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"FileInfo\": {\n        \"FilePath\": \"SalesforceFolder/dummy_1.pdf\"\n    },\n    \"OutputPath\": \"/Output/preview-page\",\n    \"Pages\": [\n        1\n    ],\n    \"Format\": \"Png\"\n}"
+				},
+				"url": {
+					"raw": "https://api.groupdocs.cloud/v1.0/merger/preview",
+					"protocol": "https",
+					"host": [
+						"api",
+						"groupdocs",
+						"cloud"
+					],
+					"path": [
+						"v1.0",
+						"merger",
+						"preview"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

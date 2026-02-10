@@ -1,0 +1,21 @@
+<template>
+    <c-spinner-display lwc:ref="spinner" 
+                       show-spinner
+    ></c-spinner-display>
+
+    <div class="slds-grid slds-grid_vertical slds-m-top_medium">
+        <img lwc:if={imageUrl}
+             class="slds-box_border"
+             src={imageUrl}
+             alt="Displayed Image"
+             style="max-height: 25rem"
+        />
+
+        <div
+                lwc:if={rel}
+                class="slds-text-align_center"
+        >
+            {rel}
+        </div>
+    </div>
+</template>
